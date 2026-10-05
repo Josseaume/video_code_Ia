@@ -1,3 +1,4 @@
+import {DCCarteBretagne} from './DCCarteBretagne';
 import {Composition, Folder} from 'remotion';
 import {DatacenterOise, DC_DURATION, DC_SCENES} from './datacenter/DatacenterOise';
 import {KIT_DEMOS} from './kit/demos';
@@ -18,6 +19,14 @@ export const RemotionRoot: React.FC = () => (
       {DC_SCENES.map((scene) => (
         <Composition key={scene.id} id={`DC-${scene.id}`} component={scene.component} durationInFrames={scene.duration} {...HD} />
       ))}
+      <Composition
+        id="DC-CarteBretagne"
+        component={DCCarteBretagne}
+        durationInFrames={200}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
     </Folder>
   </>
 );

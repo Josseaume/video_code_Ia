@@ -8,7 +8,7 @@ import {
   FONT,
   K,
   KeywordsOverPhoto,
-  MapOise,
+  MapRegion,
   mosaicRow,
   Photo,
   PhotoOpener,
@@ -195,7 +195,23 @@ export const SceneMap: React.FC = () => (
       mode="spread"
       style={{left: 160, top: 560}}
     />
-    <MapOise cities={P.cities} site={P.site} paris={P.parisDistance} delay={10} />
+    <MapRegion
+      region="bretagne"
+      x={880}
+      y={250}
+      scale={240}
+      cities={[
+        {name: 'Rennes', lon: -1.68, lat: 48.11, main: true},
+        {name: 'Brest', lon: -4.49, lat: 48.39, main: true},
+        {name: 'Quimper', lon: -4.1, lat: 48.0},
+        {name: 'Lorient', lon: -3.37, lat: 47.75},
+        {name: 'Vannes', lon: -2.76, lat: 47.66},
+        {name: 'Saint-Brieuc', lon: -2.76, lat: 48.51},
+      ]}
+      site={{lon: -3.0, lat: 48.2, label: 'Le site'}}
+      link={{lon: -1.68, lat: 48.11, label: ''}}
+      delay={10}
+    />
     <CornerBadge />
   </White>
 );
