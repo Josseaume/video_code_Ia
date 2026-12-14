@@ -35,6 +35,26 @@ export const REGIONS = {
       [-2.1, 47.6], [-1.7, 47.72], [-1.25, 47.78], [-1.02, 48.1], [-1.08, 48.35], [-1.07, 48.52],
     ] as LonLat[],
   },
+  normandie: {
+    lon0: -2.05,
+    lat0: 50.15,
+    latScale: 1.53,
+    outline: [
+      // Côte ouest du Cotentin, du Mont-Saint-Michel au cap de la Hague
+      [-1.51, 48.63], [-1.6, 48.84], [-1.58, 49.1], [-1.79, 49.37], [-1.94, 49.72],
+      // Cherbourg, Barfleur, baie des Veys
+      [-1.62, 49.65], [-1.26, 49.7], [-1.27, 49.58], [-1.13, 49.36],
+      // Côte du Calvados jusqu'à l'estuaire de la Seine
+      [-1.0, 49.39], [-0.75, 49.35], [-0.46, 49.34], [-0.25, 49.28], [0.07, 49.36], [0.23, 49.42],
+      // Le Havre et la côte d'Albâtre jusqu'au Tréport
+      [0.11, 49.49], [0.16, 49.68], [0.37, 49.76], [0.71, 49.87], [1.08, 49.93], [1.38, 50.06],
+      // Limite est (Seine-Maritime, Eure)
+      [1.75, 49.77], [1.72, 49.48], [1.78, 49.28], [1.6, 49.08], [1.5, 48.95], [1.33, 48.76],
+      // Limite sud (Eure, Orne, Manche)
+      [0.93, 48.74], [0.81, 48.67], [0.97, 48.52], [0.8, 48.2], [0.38, 48.3], [0.09, 48.43],
+      [-0.3, 48.5], [-0.75, 48.47], [-1.07, 48.52],
+    ] as LonLat[],
+  },
 } as const;
 
 export type RegionName = keyof typeof REGIONS;

@@ -8,7 +8,7 @@ import {
   FONT,
   K,
   KeywordsOverPhoto,
-  MapOise,
+  MapRegion,
   mosaicRow,
   Photo,
   PhotoOpener,
@@ -172,22 +172,23 @@ export const SceneSite: React.FC = () => (
   </White>
 );
 
-// 6 — La carte : contour de l'Oise, villes, épingle et distance à Paris.
+// 6 — La carte : contour de la Normandie, villes, épingle et lien vers Caen.
+// Pour revenir à l'Oise : <MapOise cities={P.cities} site={P.site} paris={P.parisDistance} delay={10} />
 export const SceneMap: React.FC = () => (
   <White>
     <TextBlock
       lines={[
         {text: 'Un emplacement', weight: 400, size: 44},
         {text: 'stratégique', size: 78},
-        {text: "au cœur de l'Oise", weight: 400, color: K.green, size: 44},
+        {text: 'au cœur de la Normandie', weight: 400, color: K.green, size: 44},
       ]}
       delay={6}
       style={{left: 160, top: 300}}
     />
     <TextBlock
       lines={[
-        {text: `À ${P.parisDistance} de Paris`, weight: 600, color: K.text, size: 30},
-        {text: "Desservi par l'A1 et l'A16", weight: 600, color: K.text, size: 30},
+        {text: `À ${P.normandie.caenDistance} de Caen`, weight: 600, color: K.text, size: 30},
+        {text: "Desservi par l'A88 et l'A28", weight: 600, color: K.text, size: 30},
         {text: 'Fibre & haute tension', weight: 600, color: K.text, size: 30},
       ]}
       delay={90}
@@ -195,7 +196,7 @@ export const SceneMap: React.FC = () => (
       mode="spread"
       style={{left: 160, top: 560}}
     />
-    <MapOise cities={P.cities} site={P.site} paris={P.parisDistance} delay={10} />
+    <MapRegion region="normandie" x={890} y={170} scale={240} cities={P.normandie.cities} site={P.normandie.site} link={P.normandie.link} delay={10} />
     <CornerBadge />
   </White>
 );
